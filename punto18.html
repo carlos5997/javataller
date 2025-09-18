@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Lista de tareas</title>
+</head>
+<body>
+  <h2>Mis tareas</h2>
+  <div id="contenedor"></div>
+
+  <script>
+    const tareas = ["Estudiar JavaScript", "Hacer ejercicio", "Leer un libro"];
+    const div = document.getElementById("contenedor");
+    const lista = document.createElement("ul");
+
+    tareas.forEach(t => {
+      let item = document.createElement("li");
+      item.textContent = t + " ";
+      let boton = document.createElement("button");
+      boton.textContent = "Eliminar";
+      boton.onclick = () => item.remove();
+      item.appendChild(boton);
+      lista.appendChild(item);
+    });
+
+    div.appendChild(lista);
+  </script>
+</body>
+</html>
